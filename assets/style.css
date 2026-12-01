@@ -222,7 +222,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .hero-ctas .btn-primary { order: 2; }
   .hero-ctas .btn-ghost { order: 1; }
   /* carousels */
-  .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px calc((100vw - 320px) / 2) 8px; margin: 0 -24px; scrollbar-width: none; }
+  .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px calc((100vw - 320px) / 2 + 24px) 8px; margin: 0 -24px; scrollbar-width: none; position: relative; }
   .carousel::-webkit-scrollbar { display: none; }
   .carousel > * { scroll-snap-align: center; flex: none; }
   .feature-grid { display: flex; }
