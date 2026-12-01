@@ -23,7 +23,7 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
     if (!count) return;
     const d = Math.floor(ms / 864e5), p2 = (n) => String(n).padStart(2, "0"),
           t = `${p2(Math.floor(ms / 36e5) % 24)}:${p2(Math.floor(ms / 6e4) % 60)}:${p2(Math.floor(ms / 1e3) % 60)}`;
-    count.textContent = EN ? `in ${d}d ${t}` : `あと ${d}日 ${t}`;
+    count.textContent = `${d}d ${t}`;
   };
   tick(); setInterval(tick, 1000);
   const lock = (el, label) => {
