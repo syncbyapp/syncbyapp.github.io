@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<div class="topzone">
 <header>
   <nav class="nav">
     <a class="logo" href="/">
@@ -30,8 +31,8 @@
       <span class="wordmark">SYNCBY</span>
     </a>
     <div class="lang-switch">
-      <a href="/">🇯🇵 JA</a>
-      <a href="/en/" class="active">🇺🇸 EN</a>
+      <a href="/"><span class="flag">🇯🇵</span><span>JA</span></a>
+      <a href="/en/" class="active"><span class="flag">🇺🇸</span><span>EN</span></a>
     </div>
     <div class="spacer"></div>
     <div class="nav-links">
@@ -49,13 +50,13 @@
 
 <main>
   <!-- HERO -->
+  <div class="glow glow-honey drift-a" style="width:720px;height:720px;top:-140px;right:-210px;"></div>
+  <div class="glow glow-teal drift-b" style="width:560px;height:560px;top:260px;left:-220px;"></div>
   <section class="hero">
-    <div class="glow glow-honey drift-a" style="width:720px;height:720px;top:-140px;right:-160px;"></div>
-    <div class="glow glow-teal drift-b" style="width:560px;height:560px;top:260px;left:-220px;"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker">MAC → ANDROID MUSIC SYNC</p>
-        <h1>Your Mac music,<br>on Android.</h1>
+        <p class="eyebrow">MAC → ANDROID MUSIC SYNC</p>
+        <h1><span class="line">Your Mac music,</span><br><span class="line accent">on Android.</span></h1>
         <p class="lead">SYNCBY syncs your Mac music library to your Android phone or DAP over your home Wi-Fi.<br>No cloud involved. Your music stays yours.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="https://github.com/syncbyapp/syncby/releases/latest">
@@ -71,6 +72,7 @@
       </div>
     </div>
   </section>
+</div>
 
   <!-- FEATURES -->
   <section id="features">
