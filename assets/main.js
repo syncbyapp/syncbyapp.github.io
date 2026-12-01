@@ -121,6 +121,8 @@ document.querySelectorAll(".carousel").forEach((track) => {
     return best;
   };
   const syncDots = () => { if (dotsBox) [...dotsBox.children].forEach((d, i) => d.classList.toggle("on", i === indexOf())); };
+  const cio = new IntersectionObserver((es) => { if (es[0].isIntersecting) { items.forEach((it) => it.classList.add("in")); cio.disconnect(); } }, { threshold: 0.1 });
+  cio.observe(track);
   track.addEventListener("scroll", () => requestAnimationFrame(syncDots), { passive: true });
   track._syncDots = syncDots; track._indexOf = indexOf; track._items = items;
 });
