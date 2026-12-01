@@ -8,6 +8,35 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
   if (url) el.href = url;
 });
 
+/* ---------- pre-launch gating: download & buy stay locked until
+   2026-12-25 00:00 JST, then unlock automatically ---------- */
+(() => {
+  const LAUNCH_AT = new Date("2026-12-25T00:00:00+09:00").getTime();
+  if (Date.now() >= LAUNCH_AT) return;
+  const EN = document.documentElement.lang === "en";
+  const banner = document.getElementById("launch-banner");
+  const count = document.getElementById("launch-count");
+  if (banner) banner.hidden = false;
+  const tick = () => {
+    const ms = LAUNCH_AT - Date.now();
+    if (ms <= 0) { location.reload(); return; }
+    if (!count) return;
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24,
+          m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    count.textContent = EN ? `in ${d}d ${h}h ${m}m ${s}s` : `あと ${d}日 ${h}時間 ${m}分 ${s}秒`;
+  };
+  tick(); setInterval(tick, 1000);
+  const lock = (el, label) => {
+    el.classList.add("is-locked");
+    el.removeAttribute("href");
+    el.setAttribute("aria-disabled", "true");
+    el.addEventListener("click", (e) => e.preventDefault());
+    el.childNodes.forEach((n) => { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = label; });
+  };
+  document.querySelectorAll('a[href*="github.com/syncbyapp/syncby/releases"]').forEach((el) => lock(el, EN ? "Coming Dec 25" : "12月25日公開"));
+  document.querySelectorAll("[data-buy]").forEach((el) => lock(el, EN ? "On Sale Dec 25" : "12月25日発売"));
+})();
+
 /* ---------- scroll reveal ---------- */
 const revealIO = new IntersectionObserver(
   (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }),
@@ -188,7 +217,7 @@ document.querySelectorAll("[data-copy-memo]").forEach((btn) => {
   document.querySelectorAll(".btn-primary").forEach((btn) => {
     let busy = false;
     btn.addEventListener("mouseenter", () => {
-      if (busy) return;
+      if (busy || btn.classList.contains("is-locked")) return;
       busy = true;
       setTimeout(() => { busy = false; }, 850);
       const r = btn.getBoundingClientRect();
