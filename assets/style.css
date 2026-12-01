@@ -73,7 +73,7 @@ header { position: relative; z-index: 10; }
 .btn-small { height: 48px; padding: 0 26px; font-size: 15px; }
 
 /* ---------- sections ---------- */
-section { position: relative; padding: 96px 0; overflow: hidden; }
+section { position: relative; padding: 96px 0; overflow-x: hidden; overflow-x: clip; }
 .kicker { font-family: "Barlow", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.32em; color: var(--honey); margin-bottom: 18px; }
 h2 { font-size: 36px; font-weight: 700; line-height: 1.35; margin-bottom: 54px; }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -113,7 +113,7 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 .step-row.flip .step-shot { left: 0; right: auto; transform: translate(-36px, 36px); }
 .step-row.in .step-shot { opacity: 1; transform: none; }
 .step-shot .phone { width: 320px; }
-.step-shot img { border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; display: block; width: 100%; }
+.step-shot img { display: block; width: 100%; }
 /* step 2 (text left of the shot): the block is right-aligned (Figma) */
 .step-row:not(.flip) .step-text { text-align: right; }
 .step-text .step-num { font-family: "Barlow", sans-serif; font-size: 44px; font-weight: 700; color: var(--honey); line-height: 1; margin-bottom: 16px; }
@@ -138,7 +138,7 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 .pricing-note { margin-top: 28px; font-size: 13px; color: var(--text-2); max-width: 900px; }
 
 /* ---------- faq + tail (mosaic zone) ---------- */
-.tail { position: relative; overflow: hidden; }
+.tail { position: relative; overflow-x: hidden; overflow-x: clip; }
 #mosaic-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .tail .fade-top { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: linear-gradient(to bottom, var(--bg) 0%, rgba(11,11,14,0) 100%); z-index: 1; pointer-events: none; }
 .mist { position: absolute; border-radius: 50%; background: rgba(0,0,0,0.68); filter: blur(110px); z-index: 1; pointer-events: none; }
@@ -192,7 +192,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
 }
 
 /* ---------- top zone: hero glows also live behind the header ---------- */
-.topzone { position: relative; overflow: hidden; }
+.topzone { position: relative; overflow-x: hidden; overflow-x: clip; }
 .topzone .glow { z-index: 0; }
 .topzone header { position: relative; z-index: 10; }
 .topzone .hero { position: relative; z-index: 1; }
@@ -237,6 +237,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .step-row, .step-row.flip { display: block; width: 100%; height: 392px; padding: 0; margin-top: 0; position: relative; }
   .step-row + .step-row { margin-top: 0; }
   .step-shot { position: absolute; left: 24px; top: 0; width: 170px; float: none; margin: 0; opacity: 1; transform: none; }
+  .step-row.flip .step-shot { left: 24px; right: auto; }
   .step-shot::after { content: ""; position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(to bottom, rgba(11,11,14,0) 40%, rgba(11,11,14,1) 85%); pointer-events: none; }
   .step-text, .step-row.flip .step-text { position: absolute; left: 0; right: 0; top: 259px; width: auto; transform: translateY(-50%); text-align: right; z-index: 2; }
   .step-text.reveal, .step-text.reveal.in { transform: translateY(-50%); }
