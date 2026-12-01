@@ -155,15 +155,15 @@ if (pricing) {
   const fab = document.querySelector(".floating-dl");
   const heroCta = document.querySelector(".hero-ctas .btn-primary");
   if (!fab || !heroCta) return;
-  let footerVisible = false;
-  const footIO = new IntersectionObserver((es) => { footerVisible = es[0].isIntersecting; update(); }, { threshold: 0.05 });
+  let pastCta = false, footerVisible = false;
+  function update() { fab.classList.toggle("show", pastCta && !footerVisible); }
+  new IntersectionObserver((es) => {
+    const e = es[0];
+    pastCta = !e.isIntersecting && e.boundingClientRect.top < 0;
+    update();
+  }, { threshold: 0 }).observe(heroCta);
   const footer = document.querySelector("footer");
-  if (footer) footIO.observe(footer);
-  function update() {
-    const past = window.scrollY > heroCta.getBoundingClientRect().top + window.scrollY - 120;
-    fab.classList.toggle("show", past && !footerVisible);
-  }
-  window.addEventListener("scroll", update, { passive: true });
+  if (footer) new IntersectionObserver((es) => { footerVisible = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(footer);
   update();
 })();
 
