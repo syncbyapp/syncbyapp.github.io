@@ -49,6 +49,8 @@ This memo lets an AI assistant handle the Mac-side setup for SYNCBY (an app that
 - Note: To avoid the overwrite confirmation alert, move the existing XML aside before exporting; delete the backup on success, restore it on failure.
 - Note: The &quot;Library.xml&quot; filename on a Mac may be stored in NFD (decomposed) form. In scripts, don&#x27;t hardcode the name — locate the actual file path.
 - Schedule the run for a time when the Mac is awake and unlocked (GUI automation does not run while asleep).
+- Note: If the launchd plist carries the "com.apple.quarantine" attribute, launchd refuses to load it (bootstrap fails with error 5 and the job never appears in `launchctl list`). After installing the plist, always confirm it is loaded with `launchctl list`; if it is not, remove the quarantine attribute with `xattr` and load it again.
+- Note: Under launchd, the executing process is "sh". In System Settings → Privacy & Security, "sh" needs its own Accessibility permission and Automation permissions (System Events / Music) — permissions granted to Terminal do not carry over.
 
 ### B. Embed artwork
 - Find tracks without embedded artwork, fetch the artwork from the Music app, and embed it into the audio files (Python&#x27;s mutagen works: ID3 APIC for MP3, MP4 covr for M4A, Picture frames for FLAC).
