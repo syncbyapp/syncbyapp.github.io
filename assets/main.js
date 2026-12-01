@@ -49,8 +49,11 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const LAYERS = [
     { color: "rgba(255, 200, 61, 0.30)", width: 2.2, f1: 0.006, f2: 0.013, a1: 44, a2: 16, s1: 0.32, s2: 0.21, ph: 0 },
-    { color: "rgba(94, 234, 212, 0.16)", width: 1.8, f1: 0.008, f2: 0.017, a1: 34, a2: 12, s1: 0.24, s2: 0.30, ph: 2.1 },
+    { color: "rgba(255, 200, 61, 0.16)", width: 1.2, f1: 0.016, f2: 0.027, a1: 20, a2: 9, s1: 0.95, s2: 0.7, ph: 1.3 },
+    { color: "rgba(94, 234, 212, 0.17)", width: 1.8, f1: 0.008, f2: 0.017, a1: 34, a2: 12, s1: 0.24, s2: 0.30, ph: 2.1 },
+    { color: "rgba(167, 139, 250, 0.12)", width: 1.6, f1: 0.007, f2: 0.019, a1: 40, a2: 14, s1: 0.4, s2: 0.26, ph: 5.3 },
     { color: "rgba(245, 245, 247, 0.10)", width: 1.4, f1: 0.005, f2: 0.011, a1: 54, a2: 20, s1: 0.18, s2: 0.14, ph: 4.2 },
+    { color: "rgba(94, 234, 212, 0.10)", width: 1.1, f1: 0.021, f2: 0.033, a1: 13, a2: 6, s1: 1.25, s2: 0.9, ph: 3.4 },
   ];
   let W = 0, H = 0, raf = 0, running = false;
   const resize = () => {
@@ -63,11 +66,16 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
     ctx.clearRect(0, 0, W, H);
     const mid = H * 0.52, time = t / 1000;
     for (const L of LAYERS) {
+      // slow per-layer "breathing": amplitude and baseline wander so the
+      // wave never repeats the same shape for long
+      const breathe = 0.72 + 0.28 * Math.sin(time * 0.13 + L.ph * 3.1) * Math.sin(time * 0.071 + L.ph);
+      const drift = Math.sin(time * 0.09 + L.ph * 2.3) * 14;
       ctx.beginPath();
       for (let x = 0; x <= W; x += 4) {
-        const env = 0.25 + 0.75 * Math.sin(Math.PI * x / W);
-        const y = mid
-          + Math.sin(x * L.f1 + time * L.s1 + L.ph) * L.a1 * env
+        const env = (0.25 + 0.75 * Math.sin(Math.PI * x / W)) * breathe;
+        const swell = 1 + 0.35 * Math.sin(x * 0.0021 + time * 0.23 + L.ph * 5.0);
+        const y = mid + drift
+          + Math.sin(x * L.f1 + time * L.s1 + L.ph) * L.a1 * env * swell
           + Math.sin(x * L.f2 - time * L.s2 + L.ph * 1.7) * L.a2 * env;
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
