@@ -242,6 +242,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .step-text.reveal, .step-text.reveal.in { transform: translateY(-50%); }
   .step-shot .phone { width: 170px; border-radius: 22px; }
   .step-text p:not(.step-num) { clear: none; text-align: right; padding-top: 0; }
+  .step-text p:last-of-type { text-align: right; }
   .step-text .step-num { font-size: 44px; line-height: 1.2; }
   .step-text h3 { font-size: 26px; line-height: 1.2; }
   /* memo */
