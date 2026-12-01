@@ -212,6 +212,10 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
 
 /* ---------- SP (from the Japanese-SP master, 390 wide) ---------- */
 @media (max-width: 820px) {
+  /* glows: smaller and weaker on SP so the black stays clean */
+  .glow { width: 280px !important; height: 280px !important; opacity: .5; }
+  .topzone .glow-honey { width: 340px !important; height: 340px !important; top: -190px !important; right: -180px !important; }
+  .topzone .glow-teal { width: 220px !important; height: 220px !important; left: -140px !important; }
   body { overflow-x: hidden; }
   .wrap { padding: 0 24px; }
   .nav { height: 64px; padding: 0 24px; gap: 10px; }
