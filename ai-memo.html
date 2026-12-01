@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac側セットアップメモ — SYNCBY</title>
+<meta name="description" content="SYNCBYのMac側準備をAIに任せるためのメモ">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="logo" href="/">
+      <img src="/assets/img/logo-mark.png" alt="">
+      <span class="wordmark">SYNCBY</span>
+    </a>
+    <div class="lang-switch">
+      <a href="#" class="active">🇯🇵 JA</a>
+      <a href="/en/ai-memo.html">🇺🇸 EN</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="doc">
+<h1>Mac側セットアップメモ</h1>
+<p>SYNCBYを使うためのMac側の準備（ライブラリの自動書き出し、アートワークの埋め込み）は、このメモをAIアシスタントに渡すことで代行できます。下のボタンでメモをコピーして、お使いのAIに貼り付けてください。</p>
+<p style="margin-top:20px;"><button class="btn btn-primary" type="button" data-copy-memo data-copied="コピーしました">メモをコピー</button></p>
+<pre class="memo-full" id="memo-text"># SYNCBY Mac側セットアップメモ
+
+このメモは、SYNCBY（MacのミュージックライブラリをAndroidへWi-Fi同期するアプリ）のMac側の準備を、AIアシスタントに代行してもらうためのものです。そのままAIに渡してください。
+
+## SYNCBYがMac側に求めること
+1. ミュージックアプリのライブラリ情報が書かれた「ライブラリ.xml」が、常に最新に保たれていること。SYNCBYはこのXMLを読んで同期対象を決めます。
+2. 曲のアートワーク（ジャケット）が、音声ファイル自体に埋め込まれていること。ミュージックアプリ内だけにあるアートワークはファイルに埋め込まれていないことが多く、そのままだとAndroid側で表示されません。
+3. Macの「ファイル共有（SMB）」が有効で、端末とMacが同じWi-Fiに接続していること。
+
+## やってほしいこと
+
+### A. ライブラリ.xmlの自動書き出し
+- ミュージックアプリの「ファイル → ライブラリ → ライブラリを書き出し…」でXMLを書き出し、毎日自動で上書きされる仕組み（launchd + GUI自動操作など）を作ってください。
+- 注意: AppleScriptから直接書き出す方法は、エラー -1708 で失敗します。GUI自動操作が現実解です。
+- 注意: 書き出しの保存パネルはシートではなく、独立したウィンドウ（タイトル「保存」）として現れます。
+- 注意: 上書き確認のアラートを避けるため、書き出し前に既存のXMLを退避し、成功したら退避分を消す、失敗したら戻す方式が安定します。
+- 注意: Mac上の「ライブラリ.xml」のファイル名はNFD（分解形式）になっている場合があります。スクリプトで扱うときは名前を直書きせず、実際のファイルパスを検索して使ってください。
+- 自動実行の時刻は、Macが起きていてロックが解除されている時間帯にしてください（スリープ中はGUI自動操作が動きません）。
+
+### B. アートワークの埋め込み
+- 埋め込みのない曲を洗い出し、ミュージックアプリからアートワークを取得して、音声ファイル自体に埋め込んでください（Pythonのmutagenが使えます。MP3はID3のAPIC、M4AはMP4のcovr、FLACはPictureフレーム）。
+- 同じアルバムの別トラックに埋め込み済みのアートワークがあれば、それを使い回せます。
+- 埋め込み後はライブラリ.xmlを書き出し直してください（ファイルサイズが変わるため、SYNCBYが差分として検出し、再転送します）。
+- 保護されたファイル（.m4p）は変更できません。対象外にしてください。
+
+## 完了の目安
+- ライブラリ.xmlの更新日時が新しいこと
+- 対象の曲にアートワークが埋め込まれていること
+- SYNCBYで同期すると、Android側にジャケットが表示されること</pre>
+</div>
+</main>
+<footer>
+  <div class="footer-row">
+    <span class="copyright">© 2026 SYNCBY</span>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

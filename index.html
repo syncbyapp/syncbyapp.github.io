@@ -1,11 +1,322 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<title>SYNCBY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNCBY — Macの音楽を、Androidへ。</title>
+<meta name="description" content="SYNCBYは、Macのミュージックライブラリを同じWi-Fi経由でAndroidデバイスやDAPに同期するアプリです。クラウドは経由しません。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SYNCBY">
+<meta property="og:title" content="SYNCBY — Macの音楽を、Androidへ。">
+<meta property="og:description" content="Macのミュージックライブラリを、同じWi-FiでAndroidやDAPへ同期。クラウド不要。">
+<meta property="og:url" content="https://syncbyapp.github.io/">
+<meta property="og:image" content="https://syncbyapp.github.io/assets/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@syncby_app">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<h1>SYNCBY</h1>
-<p>Macの音楽を、Androidへ。2026.12.25 リリース予定。</p>
+<header>
+  <nav class="nav">
+    <a class="logo" href="/">
+      <img src="/assets/img/logo-mark.png" alt="">
+      <span class="wordmark">SYNCBY</span>
+    </a>
+    <div class="lang-switch">
+      <a href="/" class="active">🇯🇵 JA</a>
+      <a href="/en/">🇺🇸 EN</a>
+    </div>
+    <div class="spacer"></div>
+    <div class="nav-links">
+      <a href="#features">特徴</a>
+      <a href="#steps">使い方</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">よくある質問</a>
+    </div>
+    <a class="btn btn-primary btn-small" href="https://github.com/syncbyapp/syncby/releases/latest">
+      <svg class="ic-android" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/></svg>
+      ダウンロード
+    </a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="glow glow-honey drift-a" style="width:720px;height:720px;top:-140px;right:-160px;"></div>
+    <div class="glow glow-teal drift-b" style="width:560px;height:560px;top:260px;left:-220px;"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">MAC → ANDROID MUSIC SYNC</p>
+        <h1>Macの音楽を、<br>Androidへ。</h1>
+        <p class="lead">SYNCBYは、Macのミュージックライブラリを同じWi-Fi経由でAndroidデバイスやDAPに同期するアプリです。<br>クラウドは経由しません。あなたの音楽は、あなたの手元に。</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://github.com/syncbyapp/syncby/releases/latest">
+            <svg class="ic-android" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/></svg>
+            無料でダウンロード
+          </a>
+          <a class="btn btn-ghost" href="#steps">使い方を見る</a>
+        </div>
+        <p class="hero-note">Mac専用（無料版は100曲まで同期可能）</p>
+      </div>
+      <div class="hero-phone">
+        <div class="phone"><img src="/assets/img/home-ja.png" alt="SYNCBY ホーム画面"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <p class="kicker reveal">FEATURES</p>
+      <h2 class="reveal">あなたの音楽は、あなたの手元に</h2>
+      <div class="carousel feature-grid">
+        <article class="feature-card reveal">
+          <h3>クラウド不要</h3>
+          <p>同期は自宅のWi-Fiの中だけ。<br>音楽ファイルが外部のサーバーに送られることはありません。</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3>差分だけを転送</h3>
+          <p>追加・更新・削除を見分けて、変わった分だけを転送します。<br>2回目以降はあっという間です。</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3>プレイリストもそのまま</h3>
+          <p>選んだプレイリストは .m3u で書き出します。Powerampなど主要なプレイヤーでそのまま読めます。</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3>DAPでも使える</h3>
+          <p>スマホはもちろん、Android搭載のDAPでも。<br>保存先にはSDカードも選べます。</p>
+        </article>
+      </div>
+      <div class="dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <div class="glow glow-violet drift-c" style="width:640px;height:640px;top:300px;left:-260px;"></div>
+    <div class="wrap">
+      <p class="kicker reveal">HOW IT WORKS</p>
+      <h2 class="reveal">使い方は、3ステップ</h2>
+      <div class="step-row">
+        <div class="step-text reveal">
+          <p class="step-num">01</p>
+          <h3>Macで準備</h3>
+          <p>ミュージックからライブラリ (.xml) を書き出して、<br>ファイル共有 (SMB) をオンにします。</p>
+        </div>
+        <div class="step-shot"><div class="phone"><img src="/assets/img/step1-ja.png" alt="アプリでMacに接続する画面"></div></div>
+      </div>
+      <div class="step-row flip">
+        <div class="step-text reveal">
+          <p class="step-num">02</p>
+          <h3>アプリで接続</h3>
+          <p>SYNCBYが同じWi-FiのMacを見つけます。<br>保存先のフォルダを選んでください。</p>
+        </div>
+        <div class="step-shot"><div class="phone"><img src="/assets/img/step2-ja.png" alt="保存先フォルダを選ぶ画面"></div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-text reveal">
+          <p class="step-num">03</p>
+          <h3>同期</h3>
+          <p>プレイリストを選んでSYNCを押すだけ。<br>あとは終わるのを待つだけです。</p>
+        </div>
+        <div class="step-shot"><div class="phone"><img src="/assets/img/step3-ja.png" alt="同期中の画面"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI MEMO -->
+  <section id="ai-memo">
+    <div class="wrap">
+      <p class="kicker reveal">FOR AI ASSISTANTS</p>
+      <h2 class="reveal">Mac側の準備は、AIに任せられる</h2>
+      <div class="memo-card reveal">
+        <div>
+          <p class="body">ライブラリの自動書き出しや、アートワークの埋め込みといったMac側の準備は、手順と注意点をまとめた専用メモを用意しています。<br>お使いのAIアシスタントなどにこのメモを渡せば、セットアップを代行できます。</p>
+          <button class="btn btn-ghost" type="button" data-copy-memo data-copied="コピーしました">メモをコピー</button>
+          <p style="margin-top:16px;font-size:13px;"><a href="/ai-memo.html" style="color:var(--text-2);text-decoration:underline;">メモ全文を見る</a></p>
+        </div>
+        <div class="memo-preview"><span class="h"># SYNCBY Mac側セットアップメモ</span>
+- ライブラリ (.xml) を毎日自動で書き出す
+- アートワークは音声ファイルに埋め込む
+- 注意: AppleScriptの直接書き出しはエラー -1708 で失敗する
+- 注意: 書き出しの保存パネルはシートではなく独立ウィンドウ
+- 注意: ファイル名のNFC / NFDの違いに注意</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="glow glow-honey drift-b" style="width:620px;height:620px;top:-80px;right:-240px;"></div>
+    <div class="wrap">
+      <p class="kicker reveal">LICENSE</p>
+      <h2 class="reveal">ライセンスキー購入</h2>
+      <div class="carousel pricing-grid">
+        <article class="price-card reveal">
+          <h3>無料版</h3>
+          <p class="price">¥0</p>
+          <ul>
+            <li>広告が表示されます</li>
+            <li>同期は100曲まで</li>
+            <li>基本機能はすべて利用可能</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-ghost" href="https://github.com/syncbyapp/syncby/releases/latest">
+            <svg class="ic-android" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/></svg>
+            無料でダウンロード
+          </a>
+        </article>
+        <article class="price-card reveal">
+          <h3>広告除去</h3>
+          <p class="price">¥600</p>
+          <ul>
+            <li>広告が表示されなくなります</li>
+            <li>買い切り</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-primary" href="#" data-buy="ads">購入する</a>
+        </article>
+        <article class="price-card reveal">
+          <h3>曲数制限解除</h3>
+          <p class="price">¥600</p>
+          <ul>
+            <li>同期できる曲数の上限がなくなります</li>
+            <li>買い切り</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-primary" href="#" data-buy="cap">購入する</a>
+        </article>
+        <article class="price-card pro reveal">
+          <h3>SYNCBY PRO</h3>
+          <p class="price">¥1,000</p>
+          <ul>
+            <li>広告除去と曲数制限解除のセット</li>
+            <li>別々に買うより¥100お得</li>
+            <li>買い切り</li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-primary" href="#" data-buy="pro">購入する</a>
+        </article>
+      </div>
+      <div class="dots" aria-hidden="true"></div>
+      <p class="pricing-note reveal">すべて買い切りです。サブスクリプションはありません。購入するとライセンスキーが発行され、アプリで有効化します。デジタルコンテンツの性質上、返金は受け付けていないため、まずはご利用の環境で無料版をお試しください。</p>
+    </div>
+  </section>
+
+  <!-- TAIL: mosaic zone spans FAQ lower half -> footer -> bottom -->
+  <div class="tail">
+    <canvas id="mosaic-canvas" aria-hidden="true"></canvas>
+    <div class="fade-top"></div>
+    <div class="mist drift-a" style="width:700px;height:460px;left:-220px;top:34%;"></div>
+    <div class="mist drift-b" style="width:760px;height:520px;right:-200px;top:56%;"></div>
+    <div class="mist drift-c" style="width:820px;height:420px;left:28%;bottom:-160px;"></div>
+
+    <section id="faq" style="padding-top:40px;">
+      <div class="wrap">
+        <p class="kicker reveal">FAQ</p>
+        <h2 class="reveal">よくある質問</h2>
+        <div class="qa reveal">
+          <h3>Windowsでも使えますか？</h3>
+          <p>いいえ。<br>SYNCBYはMacのミュージックライブラリ専用です。</p>
+        </div>
+        <div class="qa reveal">
+          <h3>音楽ファイルが外部に送信されることはありますか？</h3>
+          <p>ありません。<br>同期は同じWi-Fi内だけで完結し、運営者のサーバーへは何も送信しません。</p>
+        </div>
+        <div class="qa reveal">
+          <h3>無料版と有料版の違いは何ですか？</h3>
+          <p>アプリは無料の1種類だけで、購入するのはアプリ内で有効化するライセンスキーです。<br>購入したライセンスキーは、無料版の設定画面にて入力し有効化を行ってください。<br>無料版には広告と、同期できる曲数（100曲まで）の上限があります。<br>有料機能は「広告除去」と「曲数制限解除」で、片方ずつでも、セット (PRO) でも購入できます。</p>
+        </div>
+        <div class="qa reveal">
+          <h3>返金はできますか？</h3>
+          <p>デジタルコンテンツの性質上、返金は受け付けていないため、まずはご利用の環境で無料版をお試しください。</p>
+        </div>
+        <div class="qa reveal">
+          <h3>アプリを再インストールしたら、同期済みの曲数が0になりました。再度同期が必要ですか？</h3>
+          <p>保存先フォルダに曲が残っていれば、設定の「保存先」にある「保存先を検証」を実行すると、フォルダ内の曲を記録に取り込み、曲数を元に戻せる可能性があります。<br>もしこの検証で取り込めなかった場合も、次回の同期で自動的に再転送されます。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="final-cta wrap">
+      <h2 class="reveal">まずは無料で。</h2>
+      <a class="btn btn-primary reveal" href="https://github.com/syncbyapp/syncby/releases/latest">
+        <svg class="ic-android" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/></svg>
+        SYNCBYをダウンロード
+      </a>
+    </div>
+
+    <footer>
+      <img class="symbol" src="/assets/img/logo-mark.png" alt="SYNCBY">
+      <div class="footer-row">
+        <span class="brand">SYNCBY</span>
+        <span class="sns">
+          <a href="https://x.com/syncby_app" aria-label="X"><img src="/assets/img/ic-x.svg" width="20" height="20" alt="X"></a>
+          <a href="https://www.instagram.com/syncby_app" aria-label="Instagram"><img src="/assets/img/ic-instagram.svg" width="20" height="20" alt="Instagram"></a>
+          <a href="https://github.com/syncbyapp/syncby" aria-label="GitHub"><img src="/assets/img/ic-github.svg" width="20" height="20" alt="GitHub"></a>
+        </span>
+      </div>
+      <div class="footer-row">
+        <nav class="footer-links">
+          <a href="/terms.html">利用規約</a>
+          <a href="/privacy.html">プライバシーポリシー</a>
+          <a href="/legal.html">特定商取引法に基づく表記</a>
+          <a href="https://x.com/syncby_app">サポート (X)</a>
+        </nav>
+      </div>
+      <div class="footer-row">
+        <span class="copyright">© 2026 SYNCBY</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<div class="floating-dl">
+  <a class="btn btn-primary" href="https://github.com/syncbyapp/syncby/releases/latest">
+    <svg class="ic-android" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/></svg>
+    無料でダウンロード
+  </a>
+</div>
+
+<script type="text/plain" id="memo-text">
+# SYNCBY Mac側セットアップメモ
+
+このメモは、SYNCBY（MacのミュージックライブラリをAndroidへWi-Fi同期するアプリ）のMac側の準備を、AIアシスタントに代行してもらうためのものです。そのままAIに渡してください。
+
+## SYNCBYがMac側に求めること
+1. ミュージックアプリのライブラリ情報が書かれた「ライブラリ.xml」が、常に最新に保たれていること。SYNCBYはこのXMLを読んで同期対象を決めます。
+2. 曲のアートワーク（ジャケット）が、音声ファイル自体に埋め込まれていること。ミュージックアプリ内だけにあるアートワークはファイルに埋め込まれていないことが多く、そのままだとAndroid側で表示されません。
+3. Macの「ファイル共有（SMB）」が有効で、端末とMacが同じWi-Fiに接続していること。
+
+## やってほしいこと
+
+### A. ライブラリ.xmlの自動書き出し
+- ミュージックアプリの「ファイル → ライブラリ → ライブラリを書き出し…」でXMLを書き出し、毎日自動で上書きされる仕組み（launchd + GUI自動操作など）を作ってください。
+- 注意: AppleScriptから直接書き出す方法は、エラー -1708 で失敗します。GUI自動操作が現実解です。
+- 注意: 書き出しの保存パネルはシートではなく、独立したウィンドウ（タイトル「保存」）として現れます。
+- 注意: 上書き確認のアラートを避けるため、書き出し前に既存のXMLを退避し、成功したら退避分を消す、失敗したら戻す方式が安定します。
+- 注意: Mac上の「ライブラリ.xml」のファイル名はNFD（分解形式）になっている場合があります。スクリプトで扱うときは名前を直書きせず、実際のファイルパスを検索して使ってください。
+- 自動実行の時刻は、Macが起きていてロックが解除されている時間帯にしてください（スリープ中はGUI自動操作が動きません）。
+
+### B. アートワークの埋め込み
+- 埋め込みのない曲を洗い出し、ミュージックアプリからアートワークを取得して、音声ファイル自体に埋め込んでください（Pythonのmutagenが使えます。MP3はID3のAPIC、M4AはMP4のcovr、FLACはPictureフレーム）。
+- 同じアルバムの別トラックに埋め込み済みのアートワークがあれば、それを使い回せます。
+- 埋め込み後はライブラリ.xmlを書き出し直してください（ファイルサイズが変わるため、SYNCBYが差分として検出し、再転送します）。
+- 保護されたファイル（.m4p）は変更できません。対象外にしてください。
+
+## 完了の目安
+- ライブラリ.xmlの更新日時が新しいこと
+- 対象の曲にアートワークが埋め込まれていること
+- SYNCBYで同期すると、Android側にジャケットが表示されること
+</script>
+<script src="/assets/main.js"></script>
 </body>
 </html>
