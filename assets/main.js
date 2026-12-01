@@ -1,0 +1,174 @@
+/* SYNCBY official site behaviour.
+   Buy buttons: set the Stripe Payment Links here when they are issued
+   (Phase 3 item 15). Empty = button stays inert (pre-launch). */
+const STRIPE_LINKS = { ads: "", cap: "", pro: "" };
+
+document.querySelectorAll("[data-buy]").forEach((el) => {
+  const url = STRIPE_LINKS[el.dataset.buy];
+  if (url) el.href = url;
+});
+
+/* ---------- scroll reveal ---------- */
+const revealIO = new IntersectionObserver(
+  (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }),
+  { threshold: 0.18 }
+);
+document.querySelectorAll(".reveal, .step-row").forEach((el) => revealIO.observe(el));
+
+/* ---------- footer mosaic: hexagon cells cycling colours ----------
+   Mirrors the app's Home mosaic: each cell crossfades to another colour
+   on its own 9–13 s period (1.2 s fade). Colours sampled from the app. */
+(() => {
+  const canvas = document.getElementById("mosaic-canvas");
+  if (!canvas) return;
+  const zone = canvas.parentElement;
+  const ctx = canvas.getContext("2d");
+  const PALETTE = ["#5b2444", "#212946", "#80542a", "#45584b", "#5a4664", "#55441b",
+                   "#6f657c", "#274b4f", "#6e3b2a", "#31456b", "#715c1f", "#3d3157"];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cells = [], W = 0, H = 0, running = false, raf = 0, last = 0;
+
+  function build() {
+    const r = zone.getBoundingClientRect();
+    W = Math.max(300, Math.floor(r.width)); H = Math.max(300, Math.floor(r.height));
+    canvas.width = W; canvas.height = H;
+    cells = [];
+    const s = 62, pw = 60, ph = 52; // app mosaic geometry
+    const cols = Math.ceil(W / pw) + 2, rows = Math.ceil(H / ph) + 2;
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const cx = col * pw + (row % 2 ? 30 : 0) - 12;
+        const cy = row * ph - 8 + s / 2;
+        // Density/alpha: fade in over the top quarter, thin out downward
+        const depth = cy / H;
+        const alpha = depth < 0.22 ? (depth / 0.22) * 0.55 : 0.55 * (1 - Math.max(0, depth - 0.55) * 0.9);
+        if (Math.random() < 0.25) continue; // gaps, like the app field
+        cells.push({
+          cx, cy, r: s / 2 - 2,
+          ci: Math.floor(Math.random() * PALETTE.length),
+          next: -1, t0: performance.now() + Math.random() * 6000,
+          period: 9000 + Math.random() * 4000, fade: 0,
+        });
+      }
+    }
+  }
+  function hexPath(c) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI / 3 * i - Math.PI / 2;
+      const x = c.cx + c.r * Math.cos(a), y = c.cy + c.r * Math.sin(a);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function mix(a, b, t) {
+    const pa = [1, 3, 5].map((i) => parseInt(a.substr(i, 2), 16));
+    const pb = [1, 3, 5].map((i) => parseInt(b.substr(i, 2), 16));
+    return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",")})`;
+  }
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    for (const c of cells) {
+      let col = PALETTE[c.ci];
+      if (!reduced) {
+        if (c.next < 0 && now > c.t0 + c.period) { c.next = Math.floor(Math.random() * PALETTE.length); c.t0 = now; }
+        if (c.next >= 0) {
+          const t = Math.min(1, (now - c.t0) / 1200);
+          col = mix(PALETTE[c.ci], PALETTE[c.next], t);
+          if (t >= 1) { c.ci = c.next; c.next = -1; c.t0 = now; c.period = 9000 + Math.random() * 4000; }
+        }
+      }
+      const depth = c.cy / H;
+      const alpha = depth < 0.22 ? (depth / 0.22) * 0.5 : 0.5 * (1 - Math.max(0, depth - 0.55) * 0.85);
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = col;
+      hexPath(c); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(now) {
+    if (!running) return;
+    if (now - last > 33) { draw(now); last = now; }
+    raf = requestAnimationFrame(loop);
+  }
+  const visIO = new IntersectionObserver((es) => {
+    const vis = es[0].isIntersecting;
+    if (vis && !running) { running = true; raf = requestAnimationFrame(loop); }
+    if (!vis && running) { running = false; cancelAnimationFrame(raf); }
+  }, { rootMargin: "200px" });
+  build(); draw(performance.now());
+  visIO.observe(zone);
+  let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { build(); draw(performance.now()); }, 250); });
+})();
+
+/* ---------- SP carousels: dots + features auto-advance ---------- */
+const isSP = () => window.matchMedia("(max-width: 820px)").matches;
+document.querySelectorAll(".carousel").forEach((track) => {
+  const dotsBox = track.parentElement.querySelector(".dots");
+  const items = [...track.children];
+  if (dotsBox) items.forEach((_, i) => { const d = document.createElement("span"); if (i === 0) d.className = "on"; dotsBox.appendChild(d); });
+  const indexOf = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    items.forEach((it, i) => { const c = it.offsetLeft + it.offsetWidth / 2; const d = Math.abs(c - mid); if (d < bd) { bd = d; best = i; } });
+    return best;
+  };
+  const syncDots = () => { if (dotsBox) [...dotsBox.children].forEach((d, i) => d.classList.toggle("on", i === indexOf())); };
+  track.addEventListener("scroll", () => requestAnimationFrame(syncDots), { passive: true });
+  track._syncDots = syncDots; track._indexOf = indexOf; track._items = items;
+});
+/* features: auto-advance every ~4 s on SP (Figma spec) */
+const feat = document.querySelector(".feature-grid.carousel");
+if (feat) {
+  let timer = setInterval(() => {
+    if (!isSP() || document.hidden) return;
+    const items = feat._items; let next = feat._indexOf() + 1;
+    if (next >= items.length) next = 0;
+    feat.scrollTo({ left: items[next].offsetLeft - (feat.clientWidth - items[next].offsetWidth) / 2, behavior: "smooth" });
+  }, 4000);
+  feat.addEventListener("pointerdown", () => clearInterval(timer), { once: true });
+}
+/* pricing: on SP, start with the PRO card centred (Figma spec) */
+const pricing = document.querySelector(".pricing-grid.carousel");
+if (pricing) {
+  const proIO = new IntersectionObserver((es) => {
+    if (es[0].isIntersecting && isSP()) {
+      const pro = pricing.querySelector(".price-card.pro");
+      if (pro) pricing.scrollLeft = pro.offsetLeft - (pricing.clientWidth - pro.offsetWidth) / 2;
+      pricing._syncDots && pricing._syncDots();
+      proIO.disconnect();
+    }
+  }, { threshold: 0.3 });
+  proIO.observe(pricing);
+}
+
+/* ---------- floating download button (SP): pins after the hero CTA,
+   and never covers the footer ---------- */
+(() => {
+  const fab = document.querySelector(".floating-dl");
+  const heroCta = document.querySelector(".hero-ctas .btn-primary");
+  if (!fab || !heroCta) return;
+  let footerVisible = false;
+  const footIO = new IntersectionObserver((es) => { footerVisible = es[0].isIntersecting; update(); }, { threshold: 0.05 });
+  const footer = document.querySelector("footer");
+  if (footer) footIO.observe(footer);
+  function update() {
+    const past = window.scrollY > heroCta.getBoundingClientRect().top + window.scrollY - 120;
+    fab.classList.toggle("show", past && !footerVisible);
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
+
+/* ---------- AI memo copy ---------- */
+document.querySelectorAll("[data-copy-memo]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const src = document.getElementById("memo-text");
+    if (!src) return;
+    try { await navigator.clipboard.writeText(src.textContent.trim()); }
+    catch { /* clipboard unavailable: select-and-copy fallback is skipped */ }
+    const old = btn.textContent;
+    btn.textContent = btn.dataset.copied || "Copied";
+    setTimeout(() => { btn.textContent = old; }, 2200);
+  });
+});
