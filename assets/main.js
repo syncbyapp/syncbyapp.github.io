@@ -138,11 +138,16 @@ if (feat) {
 /* pricing: on SP, start with the PRO card centred (Figma spec) */
 const pricing = document.querySelector(".pricing-grid.carousel");
 if (pricing) {
+  const centrePro = () => {
+    const pro = pricing.querySelector(".price-card.pro");
+    if (pro) pricing.scrollLeft = pro.offsetLeft - (pricing.clientWidth - pro.offsetWidth) / 2;
+    pricing._syncDots && pricing._syncDots();
+  };
   const proIO = new IntersectionObserver((es) => {
     if (es[0].isIntersecting && isSP()) {
-      const pro = pricing.querySelector(".price-card.pro");
-      if (pro) pricing.scrollLeft = pro.offsetLeft - (pricing.clientWidth - pro.offsetWidth) / 2;
-      pricing._syncDots && pricing._syncDots();
+      centrePro();
+      setTimeout(centrePro, 350);
+      setTimeout(centrePro, 900);
       proIO.disconnect();
     }
   }, { threshold: 0.3 });
@@ -153,15 +158,10 @@ if (pricing) {
    and never covers the footer ---------- */
 (() => {
   const fab = document.querySelector(".floating-dl");
-  const heroCta = document.querySelector(".hero-ctas .btn-primary");
-  if (!fab || !heroCta) return;
-  let pastCta = false, footerVisible = false;
-  function update() { fab.classList.toggle("show", pastCta && !footerVisible); }
-  new IntersectionObserver((es) => {
-    const e = es[0];
-    pastCta = !e.isIntersecting && e.boundingClientRect.top < 0;
-    update();
-  }, { threshold: 0 }).observe(heroCta);
+  if (!fab) return;
+  let footerVisible = false;
+  function update() { fab.classList.toggle("show", window.scrollY > 700 && !footerVisible); }
+  window.addEventListener("scroll", update, { passive: true });
   const footer = document.querySelector("footer");
   if (footer) new IntersectionObserver((es) => { footerVisible = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(footer);
   update();
