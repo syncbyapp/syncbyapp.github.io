@@ -15,15 +15,17 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
   if (Date.now() >= LAUNCH_AT) return;
   const EN = document.documentElement.lang === "en";
   const banner = document.getElementById("launch-banner");
-  const count = document.getElementById("launch-count");
+  const cd = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h"),
+               m: document.getElementById("cd-m"), s: document.getElementById("cd-s") };
   if (banner) banner.hidden = false;
   const tick = () => {
     const ms = LAUNCH_AT - Date.now();
     if (ms <= 0) { location.reload(); return; }
-    if (!count) return;
-    const d = Math.floor(ms / 864e5), p2 = (n) => String(n).padStart(2, "0"),
-          t = `${p2(Math.floor(ms / 36e5) % 24)}:${p2(Math.floor(ms / 6e4) % 60)}:${p2(Math.floor(ms / 1e3) % 60)}`;
-    count.textContent = `${d}d ${t}`;
+    const p2 = (n) => String(n).padStart(2, "0");
+    if (cd.d) cd.d.textContent = p2(Math.floor(ms / 864e5));
+    if (cd.h) cd.h.textContent = p2(Math.floor(ms / 36e5) % 24);
+    if (cd.m) cd.m.textContent = p2(Math.floor(ms / 6e4) % 60);
+    if (cd.s) cd.s.textContent = p2(Math.floor(ms / 1e3) % 60);
   };
   tick(); setInterval(tick, 1000);
   const lock = (el, label) => {
