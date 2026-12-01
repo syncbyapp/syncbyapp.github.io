@@ -156,16 +156,14 @@ if (pricing) {
   proIO.observe(pricing);
 }
 
-/* ---------- floating download button (SP): pins after the hero CTA,
-   and never covers the footer ---------- */
+/* ---------- floating download button (SP): pins after the hero CTA
+   and stays visible to the very bottom (Kei, 2026-12-01; the footer
+   has 120px bottom padding so it never covers the footer content) ---------- */
 (() => {
   const fab = document.querySelector(".floating-dl");
   if (!fab) return;
-  let footerVisible = false;
-  function update() { fab.classList.toggle("show", window.scrollY > 700 && !footerVisible); }
+  function update() { fab.classList.toggle("show", window.scrollY > 700); }
   window.addEventListener("scroll", update, { passive: true });
-  const footer = document.querySelector("footer");
-  if (footer) new IntersectionObserver((es) => { footerVisible = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(footer);
   update();
 })();
 
