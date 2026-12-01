@@ -174,3 +174,40 @@ document.querySelectorAll("[data-copy-memo]").forEach((btn) => {
     setTimeout(() => { btn.textContent = old; }, 2200);
   });
 });
+
+/* Honey buttons: on hover, hexagon fragments burst and shrink away —
+   a nod to the app's sync-completion animation. */
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const COLORS = ["#FFC83D", "#FFD76B", "#B57E14", "#FFF3D6", "#0B0B0E"];
+  document.querySelectorAll(".btn-primary").forEach((btn) => {
+    let busy = false;
+    btn.addEventListener("mouseenter", () => {
+      if (busy) return;
+      busy = true;
+      setTimeout(() => { busy = false; }, 850);
+      const r = btn.getBoundingClientRect();
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("span");
+        p.className = "burst-p";
+        const size = 5 + Math.random() * 8;
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        p.style.background = COLORS[i % COLORS.length];
+        p.style.left = (Math.random() * r.width) + "px";
+        p.style.top = (Math.random() * r.height) + "px";
+        btn.appendChild(p);
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 46 + Math.random() * 84;
+        const dx = Math.cos(ang) * dist;
+        const dy = Math.sin(ang) * dist - 14;
+        const rot = Math.round(Math.random() * 260 - 130);
+        const anim = p.animate([
+          { transform: "translate(-50%, -50%) rotate(0deg) scale(1)", opacity: 1 },
+          { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) rotate(" + rot + "deg) scale(0)", opacity: 0.9 }
+        ], { duration: 620 + Math.random() * 320, easing: "cubic-bezier(.17,.67,.35,1)" });
+        anim.onfinish = () => p.remove();
+      }
+    });
+  });
+})();

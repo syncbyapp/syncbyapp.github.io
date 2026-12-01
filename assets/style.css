@@ -62,6 +62,9 @@ header { position: relative; z-index: 10; }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--honey); color: var(--on-honey); }
 .btn-primary:hover { background: #ffd35c; }
+.btn-primary { position: relative; }
+.burst-p { position: absolute; pointer-events: none; z-index: 3;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .btn-ghost { background: transparent; color: var(--text); border-color: rgba(255,255,255,0.55); }
 .btn-ghost:hover { border-color: #fff; }
 .btn .ic-android { width: 20px; height: 20px; flex: none; }
@@ -110,7 +113,7 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 .step-row.in .step-shot { opacity: 1; transform: none; }
 .step-shot .phone { width: 320px; }
 .step-shot img { border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; display: block; width: 100%; }
-.step-num { font-family: "Barlow", sans-serif; font-size: 44px; font-weight: 700; color: var(--honey); line-height: 1; margin-bottom: 16px; }
+.step-text .step-num { font-family: "Barlow", sans-serif; font-size: 44px; font-weight: 700; color: var(--honey); line-height: 1; margin-bottom: 16px; }
 .step-text h3 { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
 .step-text p { font-size: 15px; line-height: 1.8; color: var(--text-2); }
 /* ---------- ai memo ---------- */
@@ -232,7 +235,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .step-shot .phone { width: 170px; border-radius: 22px; }
   .step-text { text-align: right; }
   .step-text p { clear: both; text-align: left; padding-top: 14px; }
-  .step-num { font-size: 36px; }
+  .step-text .step-num { font-size: 36px; }
   .step-text h3 { font-size: 22px; }
   /* memo */
   .memo-card { display: block; padding: 24px; }
