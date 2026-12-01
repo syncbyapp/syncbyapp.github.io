@@ -68,7 +68,7 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
     if (W <= 820) {
       // on SP, anchor the wave just above the hero eyebrow pill
       const eb = hero.querySelector(".eyebrow");
-      if (eb) mid = eb.getBoundingClientRect().top - hero.getBoundingClientRect().top - 30;
+      if (eb) mid = eb.getBoundingClientRect().top - hero.getBoundingClientRect().top - 75;
     }
     const time = t / 1000;
     for (const L of LAYERS) {
