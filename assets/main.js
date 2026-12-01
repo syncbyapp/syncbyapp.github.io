@@ -199,8 +199,8 @@ document.querySelectorAll("[data-copy-memo]").forEach((btn) => {
         p.style.width = size + "px";
         p.style.height = size + "px";
         p.style.background = COLORS[i % COLORS.length];
-        p.style.left = (Math.random() * r.width) + "px";
-        p.style.top = (Math.random() * r.height) + "px";
+        p.style.left = (r.width / 2 + (Math.random() * 12 - 6)) + "px";
+        p.style.top = (r.height / 2 + (Math.random() * 8 - 4)) + "px";
         btn.appendChild(p);
         const ang = Math.random() * Math.PI * 2;
         const dist = 46 + Math.random() * 84;
