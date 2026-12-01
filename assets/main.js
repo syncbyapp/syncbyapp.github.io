@@ -26,22 +26,24 @@ document.querySelectorAll(".reveal, .step-row").forEach((el) => revealIO.observe
   const PALETTE = ["#5b2444", "#212946", "#80542a", "#45584b", "#5a4664", "#55441b",
                    "#6f657c", "#274b4f", "#6e3b2a", "#31456b", "#715c1f", "#3d3157"];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cells = [], W = 0, H = 0, running = false, raf = 0, last = 0;
+  let cells = [], W = 0, H = 0, startY = 0, running = false, raf = 0, last = 0;
 
   function build() {
     const r = zone.getBoundingClientRect();
     W = Math.max(300, Math.floor(r.width)); H = Math.max(300, Math.floor(r.height));
     canvas.width = W; canvas.height = H;
     cells = [];
+    const faq = zone.querySelector("#faq");
+    startY = faq ? faq.offsetTop + Math.floor(faq.offsetHeight / 2) : 0;
+    const fadeTop = zone.querySelector(".fade-top");
+    if (fadeTop) fadeTop.style.top = startY + "px";
     const s = 62, pw = 60, ph = 52; // app mosaic geometry
     const cols = Math.ceil(W / pw) + 2, rows = Math.ceil(H / ph) + 2;
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
         const cx = col * pw + (row % 2 ? 30 : 0) - 12;
         const cy = row * ph - 8 + s / 2;
-        // Density/alpha: fade in over the top quarter, thin out downward
-        const depth = cy / H;
-        const alpha = depth < 0.22 ? (depth / 0.22) * 0.55 : 0.55 * (1 - Math.max(0, depth - 0.55) * 0.9);
+        if (cy < startY) continue; // mosaic starts at the FAQ middle (Figma)
         if (Math.random() < 0.25) continue; // gaps, like the app field
         cells.push({
           cx, cy, r: s / 2 - 2,
@@ -78,8 +80,8 @@ document.querySelectorAll(".reveal, .step-row").forEach((el) => revealIO.observe
           if (t >= 1) { c.ci = c.next; c.next = -1; c.t0 = now; c.period = 9000 + Math.random() * 4000; }
         }
       }
-      const depth = c.cy / H;
-      const alpha = depth < 0.22 ? (depth / 0.22) * 0.5 : 0.5 * (1 - Math.max(0, depth - 0.55) * 0.85);
+      const depth = (c.cy - startY) / Math.max(1, H - startY);
+      const alpha = depth < 0.18 ? (depth / 0.18) * 0.5 : 0.5;
       ctx.globalAlpha = Math.max(0, alpha);
       ctx.fillStyle = col;
       hexPath(c); ctx.fill();

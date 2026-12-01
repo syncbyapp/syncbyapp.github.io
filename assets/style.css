@@ -58,13 +58,14 @@ header { position: relative; z-index: 10; }
 .nav-links a:hover { color: var(--honey); }
 
 /* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 34px; border-radius: 999px; font-weight: 700; font-size: 17px; cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease, background 0.2s ease; text-align: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 34px; border-radius: 999px; font-weight: 700; font-size: 17px; cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease, background 0.2s ease; text-align: center; white-space: nowrap; }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--honey); color: var(--on-honey); }
 .btn-primary:hover { background: #ffd35c; }
 .btn-ghost { background: transparent; color: var(--text); border-color: rgba(255,255,255,0.55); }
 .btn-ghost:hover { border-color: #fff; }
 .btn .ic-android { width: 20px; height: 20px; flex: none; }
+.ic-copy { width: 20px; height: 20px; flex: none; }
 .btn-small { height: 48px; padding: 0 26px; font-size: 15px; }
 
 /* ---------- sections ---------- */
@@ -117,15 +118,16 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 }
 
 /* ---------- ai memo ---------- */
-.memo-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
-.memo-card .body { font-size: 15px; color: var(--text-2); margin-bottom: 28px; }
-.memo-preview { background: #0e0e12; border: 1px solid var(--border); border-radius: 12px; padding: 24px 26px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; line-height: 1.9; color: var(--text-2); white-space: pre-wrap; }
-.memo-preview .h { color: var(--text); font-weight: 700; }
+.memo-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 40px; text-align: center; }
+.memo-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.memo-full-link { color: var(--text-2); text-decoration: underline; font-size: 14px; }
+.memo-card .body { font-size: 15px; color: var(--text-2); max-width: 680px; margin: 0 auto 28px; }
 
 /* ---------- pricing ---------- */
 .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 26px; display: flex; flex-direction: column; min-height: 332px; }
-.price-card.pro { border-color: rgba(255, 200, 61, 0.55); }
+.price-card.pro { border: 2px solid var(--honey); }
+.price-card.pro h3 { color: var(--honey); }
 .price-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
 .price { font-family: "Barlow", sans-serif; font-size: 38px; font-weight: 700; margin-bottom: 18px; }
 .price-card ul { list-style: none; font-size: 13px; color: var(--text-2); line-height: 2.0; margin-bottom: 24px; }
@@ -148,14 +150,15 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 
 /* ---------- footer ---------- */
 footer { position: relative; z-index: 2; padding: 48px 0 52px; text-align: center; }
+.footer-stack { display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 0 24px; }
+.sns { display: flex; gap: 16px; }
 footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto 152px; }
-.footer-row { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; max-width: var(--content); margin: 0 auto; padding: 0 72px; }
-.footer-row .brand { font-family: "Barlow", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; }
+.footer-stack .brand { font-family: "Barlow", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; }
 .sns { display: inline-flex; gap: 16px; align-items: center; }
 .sns a { display: inline-flex; opacity: 0.92; }
 .sns a:hover { opacity: 1; }
 .sns svg { width: 20px; height: 20px; fill: #f5f5f7; }
-.footer-links { display: flex; gap: 26px; font-size: 13px; color: var(--text-2); flex-wrap: wrap; justify-content: center; }
+.footer-links { display: flex; gap: 36px; font-size: 13px; color: var(--text-2); flex-wrap: wrap; justify-content: center; }
 .footer-links a:hover { color: var(--text); }
 .copyright { font-size: 13px; color: var(--text-2); }
 
@@ -181,10 +184,10 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
 @media (max-width: 1240px) {
   .nav { padding: 0 32px; gap: 24px; }
   .wrap { padding: 0 32px; }
-  .footer-row { padding: 0 32px; }
-}
+  }
 @media (max-width: 1080px) {
   .nav-links, .nav .btn { display: none; }
+  .pricing-grid, .feature-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ---------- top zone: hero glows also live behind the header ---------- */
@@ -240,14 +243,12 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .step-text h3 { font-size: 22px; }
   /* memo */
   .memo-card { display: block; padding: 24px; }
-  .memo-preview { margin-top: 22px; }
-  /* final cta is replaced by the floating button on SP */
+    /* final cta is replaced by the floating button on SP */
   .final-cta { display: none; }
   /* footer */
   footer { padding: 64px 0 120px; }
   footer .symbol { width: 79px; height: 96px; margin-bottom: 96px; }
-  .footer-row { flex-direction: column; gap: 14px; padding: 0 24px; }
-  .floating-dl { display: block; }
+    .floating-dl { display: block; }
   .doc { padding: 24px 24px 90px; }
   .doc th { width: 120px; }
 }
