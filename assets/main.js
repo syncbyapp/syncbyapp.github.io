@@ -64,7 +64,13 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
   };
   const draw = (t) => {
     ctx.clearRect(0, 0, W, H);
-    const mid = H * 0.52, time = t / 1000;
+    let mid = H * 0.52;
+    if (W <= 820) {
+      // on SP, anchor the wave just above the hero eyebrow pill
+      const eb = hero.querySelector(".eyebrow");
+      if (eb) mid = eb.getBoundingClientRect().top - hero.getBoundingClientRect().top - 30;
+    }
+    const time = t / 1000;
     for (const L of LAYERS) {
       // slow per-layer "breathing": amplitude and baseline wander so the
       // wave never repeats the same shape for long
