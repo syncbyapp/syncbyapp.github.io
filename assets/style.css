@@ -162,8 +162,8 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
 .copyright { font-size: 13px; color: var(--text-2); }
 
 /* ---------- floating download (SP) ---------- */
-.floating-dl { position: fixed; left: 24px; right: 24px; bottom: 20px; z-index: 50; display: none; transform: translateY(110px); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-.floating-dl.show { transform: none; }
+.floating-dl { position: fixed; left: 50%; bottom: 20px; z-index: 50; display: none; width: min(342px, calc(100vw - 48px)); transform: translate(-50%, 110px); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.floating-dl.show { transform: translate(-50%, 0); }
 .floating-dl .btn { width: 100%; box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
 
 /* ---------- legal / doc pages ---------- */
@@ -193,6 +193,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
 
 /* ---------- SP (from the Japanese-SP master, 390 wide) ---------- */
 @media (max-width: 820px) {
+  body { overflow-x: hidden; }
   .wrap { padding: 0 24px; }
   .nav { height: 64px; padding: 0 24px; gap: 10px; }
   .lang-switch { margin-left: auto; }
@@ -215,13 +216,13 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .hero-ctas .btn-primary { order: 2; }
   .hero-ctas .btn-ghost { order: 1; }
   /* carousels */
-  .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 8px; margin: 0 -24px; scrollbar-width: none; }
+  .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px calc((100vw - 320px) / 2) 8px; margin: 0 -24px; scrollbar-width: none; }
   .carousel::-webkit-scrollbar { display: none; }
   .carousel > * { scroll-snap-align: center; flex: none; }
   .feature-grid { display: flex; }
-  .feature-card { width: 300px; height: 208px; min-height: 0; }
+  .feature-card { width: 320px; height: 208px; min-height: 0; }
   .pricing-grid { display: flex; }
-  .price-card { width: 300px; min-height: 332px; }
+  .price-card { width: 320px; min-height: 332px; }
   .dots { display: flex; justify-content: center; gap: 12px; padding-top: 16px; }
   .dots span { width: 8px; height: 8px; border-radius: 50%; background: #f5f5f7; opacity: 0.3; transition: opacity 0.3s; }
   .dots span.on { opacity: 1; }
@@ -234,7 +235,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .step-text.reveal, .step-text.reveal.in { transform: none; }
   .step-shot .phone { width: 170px; border-radius: 22px; }
   .step-text { text-align: right; }
-  .step-text p { clear: both; text-align: left; padding-top: 14px; }
+  .step-text p:not(.step-num) { clear: both; text-align: left; padding-top: 14px; }
   .step-text .step-num { font-size: 36px; }
   .step-text h3 { font-size: 22px; }
   /* memo */
@@ -244,6 +245,8 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   /* footer */
   footer { padding: 64px 0 120px; }
   footer .symbol { width: 79px; height: 96px; margin-bottom: 96px; }
+  .footer-stack { gap: 24px; }
+  .footer-links { flex-direction: column; align-items: center; gap: 24px; }
     .floating-dl { display: block; }
   .doc { padding: 24px 24px 90px; }
   .doc th { width: 120px; }

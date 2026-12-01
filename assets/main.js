@@ -93,6 +93,11 @@ document.querySelectorAll(".reveal, .step-row").forEach((el) => revealIO.observe
     if (now - last > 33) { draw(now); last = now; }
     raf = requestAnimationFrame(loop);
   }
+  window.addEventListener("load", build);
+  if (window.ResizeObserver) {
+    let rzT = 0;
+    new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(build, 200); }).observe(zone);
+  }
   const visIO = new IntersectionObserver((es) => {
     const vis = es[0].isIntersecting;
     if (vis && !running) { running = true; raf = requestAnimationFrame(loop); }
