@@ -14,10 +14,10 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
   const LAUNCH_AT = new Date("2026-12-25T00:00:00+09:00").getTime();
   if (Date.now() >= LAUNCH_AT) return;
   const EN = document.documentElement.lang === "en";
-  const banner = document.getElementById("launch-banner");
+  const zone = document.getElementById("launch-zone");
   const cd = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h"),
                m: document.getElementById("cd-m"), s: document.getElementById("cd-s") };
-  if (banner) banner.hidden = false;
+  if (zone) zone.hidden = false;
   const tick = () => {
     const ms = LAUNCH_AT - Date.now();
     if (ms <= 0) { location.reload(); return; }
