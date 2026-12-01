@@ -84,9 +84,10 @@ h2 { font-size: 36px; font-weight: 700; line-height: 1.35; margin-bottom: 54px; 
 .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
 .hero .kicker { margin-bottom: 22px; }
 .eyebrow { display: inline-block; font-family: "Barlow", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.32em; color: var(--honey); border: 1px solid rgba(255, 200, 61, 0.5); border-radius: 999px; padding: 8px 16px; margin-bottom: 22px; }
-.launch-banner { display: flex; align-items: center; gap: 12px; border: 1px solid rgba(255, 200, 61, 0.5); border-radius: 999px; padding: 8px 16px; margin-bottom: 22px; color: var(--honey); font-weight: 600; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+.launch-zone { display: flex; justify-content: center; padding: 0 16px; margin-top: -16px; margin-bottom: 36px; position: relative; z-index: 2; }
+.launch-banner { display: inline-flex; align-items: center; gap: 14px; background: var(--honey); color: var(--on-honey); border-radius: 999px; padding: 10px 22px; font-weight: 700; flex-wrap: wrap; justify-content: center; }
 .launch-banner[hidden] { display: none; }
-.launch-count { font-family: "Barlow", sans-serif; color: var(--text); font-variant-numeric: tabular-nums; }
+.launch-count { font-family: "Barlow", sans-serif; font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums; }
 .btn.is-locked { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); cursor: default; }
 h1 .line { white-space: nowrap; }
 h1 .accent { color: var(--honey); }
@@ -215,6 +216,8 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   h2 { font-size: 28px; margin-bottom: 36px; }
   /* hero */
   .hero { padding: 24px 0 72px; }
+  .launch-zone { margin-top: 0; margin-bottom: 28px; }
+  .launch-count { font-size: 20px; }
   .hero-grid { display: block; position: relative; }
   .hero-phone { position: absolute; top: 24px; right: 24px; width: 64.6vw; z-index: 0; }
   .hero-phone .phone { width: 100%; border-radius: 32px; }
