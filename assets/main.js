@@ -138,7 +138,7 @@ document.querySelectorAll(".reveal, .step-row").forEach((el) => revealIO.observe
         if (cy < startY) continue; // mosaic starts at the FAQ middle (Figma)
         if (Math.random() < 0.25) continue; // gaps, like the app field
         cells.push({
-          cx, cy, r: s / 2 - 2,
+          cx, cy, r: s / 2 + 0.8, // cell gap ≈5px (half of the previous ≈10px)
           ci: Math.floor(Math.random() * PALETTE.length),
           next: -1, t0: performance.now() + Math.random() * 6000,
           period: 9000 + Math.random() * 4000, fade: 0,
