@@ -39,6 +39,53 @@ document.querySelectorAll("[data-buy]").forEach((el) => {
   document.querySelectorAll("[data-buy]").forEach((el) => lock(el, EN ? "On Sale Dec 25" : "12月25日発売"));
 })();
 
+/* ---------- hero waveform: layered sine lines drifting slowly
+   behind the phone, like a music equalizer wave ---------- */
+(() => {
+  const canvas = document.getElementById("wave-canvas");
+  if (!canvas) return;
+  const hero = canvas.parentElement;
+  const ctx = canvas.getContext("2d");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LAYERS = [
+    { color: "rgba(255, 200, 61, 0.30)", width: 2.2, f1: 0.006, f2: 0.013, a1: 44, a2: 16, s1: 0.32, s2: 0.21, ph: 0 },
+    { color: "rgba(94, 234, 212, 0.16)", width: 1.8, f1: 0.008, f2: 0.017, a1: 34, a2: 12, s1: 0.24, s2: 0.30, ph: 2.1 },
+    { color: "rgba(245, 245, 247, 0.10)", width: 1.4, f1: 0.005, f2: 0.011, a1: 54, a2: 20, s1: 0.18, s2: 0.14, ph: 4.2 },
+  ];
+  let W = 0, H = 0, raf = 0, running = false;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const draw = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    const mid = H * 0.52, time = t / 1000;
+    for (const L of LAYERS) {
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 4) {
+        const env = 0.25 + 0.75 * Math.sin(Math.PI * x / W);
+        const y = mid
+          + Math.sin(x * L.f1 + time * L.s1 + L.ph) * L.a1 * env
+          + Math.sin(x * L.f2 - time * L.s2 + L.ph * 1.7) * L.a2 * env;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = L.color; ctx.lineWidth = L.width; ctx.stroke();
+    }
+  };
+  const loop = (t) => { if (!running) return; draw(t); raf = requestAnimationFrame(loop); };
+  const start = () => { if (!running && !reduced) { running = true; raf = requestAnimationFrame(loop); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  resize();
+  if (reduced) { draw(1200); }
+  else {
+    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0 }).observe(hero);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  }
+  let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { resize(); if (reduced) draw(1200); }, 250); });
+})();
+
 /* ---------- scroll reveal ---------- */
 const revealIO = new IntersectionObserver(
   (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }),
