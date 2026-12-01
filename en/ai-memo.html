@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Setup Memo — SYNCBY</title>
+<meta name="description" content="A memo for letting an AI assistant handle the SYNCBY Mac-side setup">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="logo" href="/en/">
+      <img src="/assets/img/logo-mark.png" alt="">
+      <span class="wordmark">SYNCBY</span>
+    </a>
+    <div class="lang-switch">
+      <a href="/ai-memo.html">🇯🇵 JA</a>
+      <a href="#" class="active">🇺🇸 EN</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="doc">
+<h1>Mac Setup Memo</h1>
+<p>The Mac-side setup for SYNCBY (automatic library export, embedding artwork) can be handled by an AI assistant using this memo. Copy it with the button below and paste it into your AI.</p>
+<p style="margin-top:20px;"><button class="btn btn-primary" type="button" data-copy-memo data-copied="Copied">Copy the Memo</button></p>
+<pre class="memo-full" id="memo-text"># SYNCBY Mac Setup Memo
+
+This memo lets an AI assistant handle the Mac-side setup for SYNCBY (an app that syncs a Mac music library to Android over Wi-Fi). Hand it to your AI as-is.
+
+## What SYNCBY needs on the Mac
+1. A &quot;Library.xml&quot; file describing the Music library, kept up to date. SYNCBY reads this XML to decide what to sync.
+2. Artwork (album covers) embedded into the audio files themselves. Artwork that only exists inside the Music app is often not embedded in the files, and then it won&#x27;t show up on Android.
+3. File Sharing (SMB) enabled on the Mac, with the phone and the Mac on the same Wi-Fi.
+
+## What to do
+
+### A. Export Library.xml automatically
+- Export the XML from Music via &quot;File → Library → Export Library...&quot;, and set up a mechanism (e.g. launchd + GUI automation) that overwrites it every day.
+- Note: Exporting directly via AppleScript fails with error -1708. GUI automation is the practical route.
+- Note: The export save panel is a standalone window (titled &quot;Save&quot;), not a sheet.
+- Note: To avoid the overwrite confirmation alert, move the existing XML aside before exporting; delete the backup on success, restore it on failure.
+- Note: The &quot;Library.xml&quot; filename on a Mac may be stored in NFD (decomposed) form. In scripts, don&#x27;t hardcode the name — locate the actual file path.
+- Schedule the run for a time when the Mac is awake and unlocked (GUI automation does not run while asleep).
+
+### B. Embed artwork
+- Find tracks without embedded artwork, fetch the artwork from the Music app, and embed it into the audio files (Python&#x27;s mutagen works: ID3 APIC for MP3, MP4 covr for M4A, Picture frames for FLAC).
+- If another track on the same album already has embedded artwork, you can reuse it.
+- Re-export Library.xml afterwards (file sizes change, so SYNCBY will detect the difference and re-transfer those tracks).
+- Protected files (.m4p) cannot be modified. Leave them out.
+
+## Done when
+- Library.xml has a fresh modification time
+- The target tracks have artwork embedded
+- After syncing with SYNCBY, the jackets appear on Android</pre>
+</div>
+</main>
+<footer>
+  <div class="footer-row">
+    <span class="copyright">© 2026 SYNCBY</span>
+  </div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
