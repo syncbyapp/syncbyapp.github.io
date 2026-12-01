@@ -95,19 +95,26 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 .feature-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 14px; }
 .feature-card p { font-size: 14px; color: var(--text-2); line-height: 1.75; }
 
-/* ---------- steps ---------- */
-.step-row { display: grid; grid-template-columns: 1fr 320px; gap: 72px; align-items: center; padding: 54px 0; }
-.step-row.flip { grid-template-columns: 320px 1fr; }
-.step-row.flip .step-text { order: 2; }
-.step-row.flip .step-shot { order: 1; }
-.step-num { font-family: "Barlow", sans-serif; font-size: 44px; font-weight: 600; color: var(--honey); line-height: 1; margin-bottom: 16px; }
-.step-text h3 { font-size: 26px; font-weight: 700; margin-bottom: 14px; }
-.step-text p { font-size: 15px; color: var(--text-2); max-width: 520px; }
-.step-shot .phone { width: 320px; }
-.step-shot { opacity: 0; transform: translate(36px, 36px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.step-row.flip .step-shot { transform: translate(-36px, 36px); }
+/* ---------- steps — Figma: each step is one centred 960 block
+   (shot 320 + gap 80 + text 560); rows overlap, pitch 525 ---------- */
+#steps { padding: 88px 0 72px; }
+.step-row { position: relative; width: 960px; max-width: 100%; height: 693px; margin: 18px auto 0; }
+.step-row + .step-row { margin-top: -168px; }
+.step-text { position: absolute; top: 50%; left: 0; width: 560px; transform: translateY(-50%); }
+.step-text.reveal { transform: translateY(calc(-50% + 28px)); }
+.step-text.reveal.in { transform: translateY(-50%); }
+.step-row.flip .step-text { left: 400px; }
+.step-shot { position: absolute; top: 0; right: 0; opacity: 0; transform: translate(36px, 36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.step-row.flip .step-shot { left: 0; right: auto; transform: translate(-36px, 36px); }
 .step-row.in .step-shot { opacity: 1; transform: none; }
-.step-shot img { border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; }
+.step-shot .phone { width: 320px; }
+.step-shot img { border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; display: block; width: 100%; }
+.step-num { font-family: "Barlow", sans-serif; font-size: 44px; font-weight: 700; color: var(--honey); line-height: 1; margin-bottom: 16px; }
+.step-text h3 { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+.step-text p { font-size: 15px; line-height: 1.8; color: var(--text-2); }
+@media (max-width: 1080px) {
+  .step-text { width: calc(100% - 400px); }
+}
 
 /* ---------- ai memo ---------- */
 .memo-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
@@ -220,8 +227,12 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .dots span { width: 8px; height: 8px; border-radius: 50%; background: #f5f5f7; opacity: 0.3; transition: opacity 0.3s; }
   .dots span.on { opacity: 1; }
   /* steps: screenshot left, text right */
-  .step-row, .step-row.flip { display: block; padding: 34px 0; position: relative; }
-  .step-shot { float: left; width: 170px; margin-right: 18px; }
+  .step-row, .step-row.flip { display: flow-root; width: 100%; height: auto; padding: 34px 0; margin-top: 0; position: relative; }
+  section { clear: both; }
+  .step-row + .step-row { margin-top: 0; }
+  .step-shot { position: static; float: left; width: 170px; margin-right: 18px; opacity: 1; transform: none; }
+  .step-text, .step-row.flip .step-text { position: static; left: auto; width: auto; transform: none; }
+  .step-text.reveal, .step-text.reveal.in { transform: none; }
   .step-shot .phone { width: 170px; border-radius: 22px; }
   .step-text { text-align: right; }
   .step-text p { clear: both; text-align: left; padding-top: 14px; }
