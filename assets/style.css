@@ -85,15 +85,15 @@ h2 { font-size: 36px; font-weight: 700; line-height: 1.35; margin-bottom: 54px; 
 .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
 .hero .kicker { margin-bottom: 22px; }
 .eyebrow { display: inline-block; font-family: "Barlow", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.32em; color: var(--honey); border: 1px solid rgba(255, 200, 61, 0.5); border-radius: 999px; padding: 8px 16px; margin-bottom: 22px; }
-.launch-zone { display: flex; justify-content: center; padding: 0 16px; margin-top: -16px; margin-bottom: 36px; position: relative; z-index: 2; }
-.launch-banner { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; background: #fff; color: var(--bg); border-radius: 24px; padding: 18px 30px; }
-.launch-banner[hidden] { display: none; }
-.launch-date { font-family: "Barlow", sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.14em; }
+.launch-zone { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 16px; margin-top: -16px; margin-bottom: -64px; }
+.launch-zone[hidden] { display: none; }
+.launch-banner { display: inline-flex; background: #fff; color: var(--bg); border-radius: 999px; padding: 10px 24px; }
+.launch-date { font-family: "Barlow", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.14em; }
 .launch-timer { display: flex; }
-.launch-timer .seg { display: flex; flex-direction: column; align-items: center; padding: 0 20px; }
-.launch-timer .seg + .seg { border-left: 1px solid rgba(11, 11, 14, 0.18); }
-.launch-timer .seg b { font-family: "Barlow", sans-serif; font-weight: 700; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums; }
-.launch-timer .seg i { font-style: normal; font-family: "Barlow", sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0.18em; opacity: 0.6; margin-top: 6px; }
+.launch-timer .seg { display: flex; flex-direction: column; align-items: center; padding: 0 26px; }
+.launch-timer .seg + .seg { border-left: 1px solid rgba(255, 255, 255, 0.16); }
+.launch-timer .seg b { font-family: "Barlow", sans-serif; font-weight: 700; font-size: 76px; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; text-shadow: 0 2px 26px rgba(0, 0, 0, 0.55); }
+.launch-timer .seg i { font-style: normal; font-family: "Barlow", sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.18em; color: var(--text-2); margin-top: 8px; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
 .btn.is-locked { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); cursor: default; }
 h1 .line { white-space: nowrap; }
 h1 .accent { color: var(--honey); }
@@ -223,11 +223,12 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   h2 { font-size: 28px; margin-bottom: 36px; }
   /* hero */
   .hero { padding: 24px 0 72px; }
-  .launch-zone { margin-top: 0; margin-bottom: 28px; }
-  .launch-banner { padding: 14px 18px; gap: 8px; }
-  .launch-date { font-size: 14px; }
-  .launch-timer .seg { padding: 0 12px; }
-  .launch-timer .seg b { font-size: 30px; }
+  .launch-zone { margin-top: 0; margin-bottom: -48px; gap: 14px; }
+  .launch-banner { padding: 8px 18px; }
+  .launch-date { font-size: 13px; }
+  .launch-timer .seg { padding: 0 14px; }
+  .launch-timer .seg b { font-size: 42px; }
+  .launch-timer .seg i { font-size: 9px; margin-top: 6px; }
   .hero-grid { display: block; position: relative; }
   .hero-phone { position: absolute; top: 24px; right: 24px; width: 64.6vw; z-index: 0; }
   .hero-phone .phone { width: 100%; border-radius: 32px; }
