@@ -1,7 +1,9 @@
 /* SYNCBY official site behaviour.
    Buy buttons: set the Stripe Payment Links here when they are issued
    (Phase 3 item 15). Empty = button stays inert (pre-launch). */
-const STRIPE_LINKS = { ads: "https://buy.stripe.com/bJe00c7Jn4VP6LZdhU7Zu00", cap: "https://buy.stripe.com/8x2bIU5BffAt6LZelY7Zu01", pro: "https://buy.stripe.com/7sY4gsbZD2NH8U70v87Zu02" };
+const STRIPE_LINKS_JPY = { ads: "https://buy.stripe.com/bJe00c7Jn4VP6LZdhU7Zu00", cap: "https://buy.stripe.com/8x2bIU5BffAt6LZelY7Zu01", pro: "https://buy.stripe.com/7sY4gsbZD2NH8U70v87Zu02" };
+const STRIPE_LINKS_USD = { ads: "https://buy.stripe.com/9B614g9RvfAtfivelY7Zu03", cap: "https://buy.stripe.com/14A3cobZD8811rF1zc7Zu04", pro: "https://buy.stripe.com/8x2cMYaVz2NH1rFb9M7Zu05" };
+const STRIPE_LINKS = document.documentElement.lang === "en" ? STRIPE_LINKS_USD : STRIPE_LINKS_JPY;
 
 document.querySelectorAll("[data-buy]").forEach((el) => {
   const url = STRIPE_LINKS[el.dataset.buy];
