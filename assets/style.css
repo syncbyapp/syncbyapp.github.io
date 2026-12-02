@@ -112,7 +112,7 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 @keyframes heroFloatBack { from { translate: 0 0; } to { translate: 0 -18px; } }
 
 /* ---------- features ---------- */
-.feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 26px; min-height: 208px; }
 .feature-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 14px; }
 .feature-card p { font-size: 14px; color: var(--text-2); line-height: 1.75; }
