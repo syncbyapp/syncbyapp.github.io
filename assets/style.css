@@ -162,6 +162,7 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 .qa { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 28px; margin-bottom: 18px; }
 .qa h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
 .qa p { font-size: 14px; color: var(--text-2); line-height: 1.8; }
+.qa p + p { margin-top: 14px; }
 
 /* ---------- final cta ---------- */
 .final-cta { text-align: center; padding: 110px 0 90px; }
