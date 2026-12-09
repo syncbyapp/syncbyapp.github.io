@@ -206,7 +206,7 @@ document.querySelectorAll(".reveal, .step-row").forEach((el) => revealIO.observe
 const isSP = () => window.matchMedia("(max-width: 820px)").matches;
 document.querySelectorAll(".carousel").forEach((track) => {
   const dotsBox = track.parentElement.querySelector(".dots");
-  const items = [...track.children];
+  const items = track.classList.contains("pricing-carousel") ? [...track.querySelectorAll(".price-card")] : [...track.children];
   if (dotsBox) items.forEach((_, i) => { const d = document.createElement("span"); if (i === 0) d.className = "on"; dotsBox.appendChild(d); });
   const indexOf = () => {
     const mid = track.scrollLeft + track.clientWidth / 2;
@@ -232,7 +232,7 @@ if (feat) {
   feat.addEventListener("pointerdown", () => clearInterval(timer), { once: true });
 }
 /* pricing: on SP, start with the PRO card centred (Figma spec) */
-const pricing = document.querySelector(".pricing-grid.carousel");
+const pricing = document.querySelector(".pricing-carousel");
 if (pricing) {
   const centrePro = () => {
     const pro = pricing.querySelector(".price-card.pro");
