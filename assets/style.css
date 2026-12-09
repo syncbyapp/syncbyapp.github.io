@@ -143,7 +143,7 @@ h1 { font-size: 64px; font-weight: 900; line-height: 1.28; letter-spacing: 0.01e
 .memo-card .body { font-size: 15px; color: var(--text-2); flex: 1; margin: 0; }
 
 /* ---------- pricing ---------- */
-.pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 26px; display: flex; flex-direction: column; min-height: 332px; }
 .price-card.pro { border: 2px solid var(--honey); }
 .price-card.pro h3 { color: var(--honey); }

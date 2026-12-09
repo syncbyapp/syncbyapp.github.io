@@ -1,8 +1,8 @@
 /* SYNCBY official site behaviour.
    Buy buttons: set the Stripe Payment Links here when they are issued
    (Phase 3 item 15). Empty = button stays inert (pre-launch). */
-const STRIPE_LINKS_JPY = { ads: "https://buy.stripe.com/bJe00c7Jn4VP6LZdhU7Zu00", cap: "https://buy.stripe.com/8x2bIU5BffAt6LZelY7Zu01", pro: "https://buy.stripe.com/7sY4gsbZD2NH8U70v87Zu02" };
-const STRIPE_LINKS_USD = { ads: "https://buy.stripe.com/9B614g9RvfAtfivelY7Zu03", cap: "https://buy.stripe.com/14A3cobZD8811rF1zc7Zu04", pro: "https://buy.stripe.com/8x2cMYaVz2NH1rFb9M7Zu05" };
+const STRIPE_LINKS_JPY = { ads: "https://buy.stripe.com/00w7sE3t75ZT8U73Hk7Zu06", cap: "https://buy.stripe.com/5kQdR21kZcohfivb9M7Zu07", playlist: "https://buy.stripe.com/aFadR21kZbkd3zNcdQ7Zu08", pro: "https://buy.stripe.com/eVq28k4xbfAtdancdQ7Zu09" };
+const STRIPE_LINKS_USD = { ads: "https://buy.stripe.com/4gMbIU2p39c51rFcdQ7Zu0a", cap: "https://buy.stripe.com/00w3cod3H73X8U72Dg7Zu0b", playlist: "https://buy.stripe.com/4gM4gs0gVag99Yb7XA7Zu0c", pro: "https://buy.stripe.com/7sYeV68Nr3RL0nB6Tw7Zu0d" };
 const STRIPE_LINKS = document.documentElement.lang === "en" ? STRIPE_LINKS_USD : STRIPE_LINKS_JPY;
 
 document.querySelectorAll("[data-buy]").forEach((el) => {
