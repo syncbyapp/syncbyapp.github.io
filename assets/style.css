@@ -272,7 +272,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .pricing-top, .pricing-grid { display: contents; }
   .price-card { width: 320px; min-height: 332px; }
   .wide-head { flex-direction: column; gap: 0; justify-content: flex-start; }
-  .wide-desc { margin-bottom: 24px; }
+  .wide-desc { margin-bottom: 24px; padding-top: 0; }
   .price-card.wide .btn { width: 100%; }
   .dots { display: flex; justify-content: center; gap: 12px; padding-top: 16px; }
   .dots span { width: 8px; height: 8px; border-radius: 50%; background: #f5f5f7; opacity: 0.3; transition: opacity 0.3s; }
