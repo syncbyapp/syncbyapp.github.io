@@ -270,7 +270,7 @@ footer .symbol { width: 99px; height: 120px; object-fit: contain; margin: 0 auto
   .feature-card { width: 320px; height: 208px; min-height: 0; }
   .pricing-carousel { display: flex; }
   .pricing-top, .pricing-grid { display: contents; }
-  .price-card { width: 320px; min-height: 332px; }
+  .price-card { width: 320px; min-height: 332px; flex: none; scroll-snap-align: center; }
   .wide-head { flex-direction: column; gap: 0; justify-content: flex-start; }
   .wide-desc { margin-bottom: 24px; padding-top: 0; }
   .price-card.wide .btn { width: 100%; }
